@@ -1,0 +1,3 @@
+radius: mysql
+switch: radius
+nacclient: switch firewall suricata

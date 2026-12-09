@@ -1,0 +1,8 @@
+.DS_Store
+mysql-data/
+.env
+.env.*
+**/*.key
+**/ca.srl
+**/server.csr
+radius/etc/freeradius/3.0/certs/eap-tls/

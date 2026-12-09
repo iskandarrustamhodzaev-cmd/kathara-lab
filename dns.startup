@@ -1,0 +1,24 @@
+#!/bin/bash
+set -e
+
+# Configure network interface
+ip link set eth0 up
+
+ip addr replace 10.33.10.53/24 dev eth0
+
+# Return traffic to lab VLANs via OpenWrt. Keep Docker's default route.
+ip route replace 10.33.0.0/16 via 10.33.10.1 dev eth0
+
+# Create configuration directory
+mkdir -p /etc/dns
+
+# Set DNS server hostname
+export DNS_SERVER_DOMAIN=dns.kathara.lab
+
+# Start Technitium DNS Server
+cd /opt/technitium/dns
+
+nohup /usr/bin/dotnet \
+    /opt/technitium/dns/DnsServerApp.dll \
+    /etc/dns \
+    > /var/log/technitium.log 2>&1 &

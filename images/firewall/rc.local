@@ -1,0 +1,4 @@
+#!/bin/ash
+# procd executes rc.local after the network service starts.
+/bin/ash /shared/firewall-autostart.sh >/tmp/firewall-startup.log 2>&1 &
+exit 0

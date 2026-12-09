@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alex Morgan | Business Card</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: clamp(1rem, 4vw, 3rem);
+      background: #eef2ed;
+      color: #152a23;
+      font: 1rem / 1.5 system-ui, sans-serif;
+    }
+
+    .card {
+      width: min(100%, 44rem);
+      overflow: hidden;
+      border: 1px solid #d9e2d8;
+      border-radius: 1.25rem;
+      background: #fffefa;
+      box-shadow: 0 1.5rem 4rem -2rem #183e3259;
+    }
+
+    .identity {
+      padding: clamp(1.5rem, 6vw, 3.5rem);
+      background: linear-gradient(135deg, #142f26, #24513f);
+      color: #fffefa;
+    }
+
+    h1 {
+      margin: 0.3rem 0 0;
+      font: 400 clamp(2.5rem, 8vw, 4.5rem) / 1.08 Georgia, serif;
+      letter-spacing: -0.045em;
+      overflow-wrap: anywhere;
+    }
+
+    .label {
+      margin: 0;
+      font-size: 0.75rem;
+      font-weight: 650;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .identity .label { color: #c5dbcb; }
+
+    .expertise {
+      margin: 0.8rem 0 0;
+      color: #e0eee4;
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+    }
+
+    address {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      padding: clamp(1.25rem, 4vw, 2rem);
+      font-style: normal;
+    }
+
+    .contact-link {
+      display: grid;
+      gap: 0.3rem;
+      align-content: center;
+      min-height: 3.5rem;
+      padding: 0.75rem 1rem;
+      border: 1px solid #d9e2d8;
+      border-radius: 0.65rem;
+      color: inherit;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-link .label { color: #476654; }
+
+    .contact-link:hover {
+      background: #edf4ee;
+      border-color: #47735d;
+    }
+
+    .contact-link:focus-visible {
+      outline: 2px solid #24513f;
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 34rem) {
+      address {
+        grid-template-columns: 1fr;
+        gap: 0.65rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" aria-labelledby="full-name">
+    <header class="identity">
+      <p class="label">Business card</p>
+      <h1 id="full-name">Alex Morgan</h1>
+      <p class="expertise">Business Strategy &amp; Operations</p>
+    </header>
+    <address>
+      <a class="contact-link" href="mailto:alex.morgan@example.com">
+        <span class="label">Email</span>
+        <span>alex.morgan@example.com</span>
+      </a>
+      <a class="contact-link" href="tel:+12025550143">
+        <span class="label">Phone</span>
+        <span>+1 (202) 555-0143</span>
+      </a>
+    </address>
+  </main>
+</body>
+</html>

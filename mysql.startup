@@ -1,0 +1,25 @@
+#!/bin/bash
+set -e
+ip link set lo up
+ip link set eth0 up
+ip addr replace 10.34.50.3/24 dev eth0
+install -d -m 755 -o mysql -g mysql /run/mysqld
+chown mysql:mysql /var/lib/mysql
+if [ ! -d /var/lib/mysql/mysql ]; then
+    mariadb-install-db --user=mysql --datadir=/var/lib/mysql --lower-case-table-names=2 >/tmp/mysql-init.log 2>&1
+fi
+chown -R mysql:mysql /etc/mysql/tls
+chmod 600 /etc/mysql/tls/server.key
+mariadbd --user=mysql --datadir=/var/lib/mysql --lower-case-table-names=2 \
+    --bind-address=10.34.50.3 --skip-name-resolve \
+    --ssl-ca=/etc/mysql/tls/ca.crt --ssl-cert=/etc/mysql/tls/server.crt --ssl-key=/etc/mysql/tls/server.key \
+    --socket=/run/mysqld/mysqld.sock --log-error=/tmp/mysql-error.log &
+for attempt in $(seq 1 60); do
+    if mariadb-admin --socket=/run/mysqld/mysqld.sock ping --silent >/dev/null 2>&1; then break; fi
+    sleep 1
+done
+mariadb < /shared/radius/bootstrap.sql
+if ! mariadb -N -B radius -e "SHOW TABLES LIKE 'radcheck'" | grep -qx radcheck; then
+    mariadb radius < /shared/radius/schema.sql
+fi
+mariadb radius < /shared/radius/student.sql
