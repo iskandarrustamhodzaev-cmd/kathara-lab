@@ -1,0 +1,6 @@
+
+client kathara_ovs_nac {
+    ipaddr = 10.34.50.1
+    secret = REPLACE_WITH_RADIUS_SHARED_SECRET
+    shortname = kathara-nac
+}

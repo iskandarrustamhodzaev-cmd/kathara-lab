@@ -6,3 +6,27 @@ mysql-data/
 **/ca.srl
 **/server.csr
 radius/etc/freeradius/3.0/certs/eap-tls/
+
+# Local certificates and public/private key material
+*.crt
+*.csr
+*.srl
+*.pub
+*.pem
+*.p12
+*.pfx
+# DNS state may contain account credentials, sessions, and request history
+/dns/etc/dns/
+# Local backup / crash artifacts
+*.crash
+*.before-fix
+# Keep configured secrets local; commit only anonymized templates
+/nacclient/etc/wpa_supplicant-cnsa2.conf
+/shared/hostapd-nac.conf
+/shared/radius-sql/sql
+/shared/radius/sql
+/shared/radius/bootstrap.sql
+/shared/radius/student.sql
+/shared/wireguard-client.conf
+/shared/wpa_supplicant-wired.conf
+/shared/radius/clients.conf

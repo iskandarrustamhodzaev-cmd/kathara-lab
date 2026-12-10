@@ -18,14 +18,11 @@ fi
 
 # Configure RADIUS client
 if ! grep -q 'client kathara_ovs_nac {' "$CONF/clients.conf"; then
-cat >> "$CONF/clients.conf" <<'EOF'
-
-client kathara_ovs_nac {
-    ipaddr = 10.34.50.1
-    secret = ReplaceWithStrongLabSecret2026
-    shortname = kathara-nac
-}
-EOF
+if [ ! -f /shared/radius/clients.conf ]; then
+    echo "ERROR: Create shared/radius/clients.conf from its .example template"
+    exit 1
+fi
+cat /shared/radius/clients.conf >> "$CONF/clients.conf"
 fi
 
 # Check persistent SQL configuration
